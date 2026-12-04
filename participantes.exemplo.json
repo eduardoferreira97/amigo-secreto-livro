@@ -1,0 +1,16 @@
+{
+  "clube": "Clube do Livro",
+  "base_url": "https://eduardoferreira97.github.io/amigo-secreto-livro/",
+  "data_troca": "",
+  "valor_sugerido": "",
+  "participantes": [
+    "Ana",
+    "Bruno",
+    {
+      "nome": "Carla",
+      "whatsapp": "",
+      "dica": "Gosta de ficção científica e romances históricos"
+    },
+    "Diego"
+  ]
+}

@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amigo Secreto — Clube do Livro</title>
+  <meta name="description" content="Toque para abrir o seu envelope secreto e descobrir quem você tirou no Amigo Secreto do Clube do Livro!" />
+
+  <!-- Open Graph (prévia limpa no WhatsApp, sem spoilers) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Amigo Secreto do Clube do Livro" />
+  <meta property="og:description" content="Seu envelope secreto chegou! Toque para revelar quem você tirou." />
+
+  <style>
+    :root {
+      --bg: #f5efe4;
+      --bg-accent: #ebe2d2;
+      --paper: #fffdf8;
+      --ink: #2a241f;
+      --muted: #6e6357;
+      --forest: #24473b;
+      --forest-dark: #19332a;
+      --burgundy: #8e362c;
+      --burgundy-dark: #6f2820;
+      --gold: #c69a4b;
+      --border: #e2d6c3;
+      --shadow: 0 18px 45px rgba(42, 36, 31, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(198, 154, 75, 0.14), transparent 42%),
+        radial-gradient(circle at bottom right, rgba(36, 71, 59, 0.12), transparent 45%),
+        var(--bg);
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      line-height: 1.55;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 460px;
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .card-top {
+      background: linear-gradient(135deg, var(--forest) 0%, var(--forest-dark) 100%);
+      color: #f9f5ec;
+      padding: 28px 26px 24px;
+      text-align: center;
+      position: relative;
+    }
+
+    .card-top::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 4px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .book-icon {
+      font-size: 2.3rem;
+      display: inline-block;
+      margin-bottom: 8px;
+      line-height: 1;
+    }
+
+    .club-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #e6cfa2;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .card-top h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .card-body {
+      padding: 30px 26px 28px;
+      text-align: center;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .eyebrow {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .person-name {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 2rem;
+      color: var(--forest);
+      font-weight: 700;
+      margin-bottom: 18px;
+      word-break: break-word;
+    }
+
+    .warning-box {
+      background: #fdf6ec;
+      border: 1px solid #ead6b5;
+      color: #704c1d;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.88rem;
+      margin-bottom: 24px;
+    }
+
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 15px 20px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn:active {
+      transform: scale(0.985);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--burgundy) 0%, var(--burgundy-dark) 100%);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(142, 54, 44, 0.28);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #9d3e33 0%, var(--burgundy) 100%);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 11px 16px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-top: 18px;
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    .reveal-box {
+      background: linear-gradient(180deg, #faf5eb 0%, #f4ecdd 100%);
+      border: 2px solid var(--gold);
+      border-radius: 18px;
+      padding: 24px 18px;
+      margin: 14px 0 18px;
+      animation: popIn 0.35s ease-out;
+    }
+
+    @keyframes popIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal-box {
+        animation: none;
+      }
+    }
+
+    .reveal-label {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .drawn-name {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 2.25rem;
+      color: var(--burgundy);
+      font-weight: 700;
+      line-height: 1.2;
+      word-break: break-word;
+    }
+
+    .hint-box {
+      background: #f2f7f4;
+      border: 1px solid #cfe0d8;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-top: 14px;
+      text-align: left;
+    }
+
+    .hint-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--forest);
+      margin-bottom: 4px;
+    }
+
+    .hint-text {
+      font-size: 0.95rem;
+      color: var(--ink);
+      white-space: pre-wrap;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .meta-pill {
+      background: var(--bg-accent);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .footnote {
+      margin-top: 20px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .error-icon {
+      font-size: 2.2rem;
+      margin-bottom: 10px;
+    }
+
+    .error-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.35rem;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+
+    .error-text {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <header class="card-top">
+      <div class="book-icon" aria-hidden="true">📚</div>
+      <div class="club-badge" id="club-name">Clube do Livro</div>
+      <h1>Amigo Secreto</h1>
+    </header>
+
+    <section class="card-body">
+      <!-- Estado 1: Envelope lacrado -->
+      <div id="view-sealed" class="hidden">
+        <p class="eyebrow">Este envelope secreto pertence a</p>
+        <h2 class="person-name" id="sealed-giver"></h2>
+        <div class="warning-box">
+          ⚠️ <strong>Atenção:</strong> abra este envelope apenas se você for
+          <strong id="sealed-giver-warn"></strong>!
+        </div>
+        <button id="btn-reveal" class="btn btn-primary" type="button">
+          <span aria-hidden="true">✉️</span>
+          <span id="btn-reveal-label">Abrir meu envelope</span>
+        </button>
+        <p class="footnote">
+          Ninguém mais sabe o resultado — nem quem organizou o sorteio.
+        </p>
+      </div>
+
+      <!-- Estado 2: Revelado -->
+      <div id="view-revealed" class="hidden">
+        <p class="eyebrow">
+          Oi, <strong id="revealed-giver"></strong>!
+        </p>
+        <div class="reveal-box">
+          <div class="reveal-label">Você tirou</div>
+          <div class="drawn-name" id="revealed-receiver"></div>
+        </div>
+
+        <div id="hint-container" class="hint-box hidden">
+          <div class="hint-title">📖 Dica de leitura</div>
+          <div class="hint-text" id="revealed-hint"></div>
+        </div>
+
+        <div id="meta-container" class="meta-row hidden">
+          <span id="meta-date" class="meta-pill hidden"></span>
+          <span id="meta-budget" class="meta-pill hidden"></span>
+        </div>
+
+        <button id="btn-hide" class="btn btn-secondary" type="button">
+          🔒 Esconder novamente
+        </button>
+
+        <p class="footnote">
+          Guarde este link ou tire um print — você pode reabrir sempre que precisar.
+        </p>
+      </div>
+
+      <!-- Estado 3: Sem link (página inicial) -->
+      <div id="view-empty" class="hidden">
+        <div class="error-icon" aria-hidden="true">✉️</div>
+        <h2 class="error-title">Abra o seu link exclusivo</h2>
+        <p class="error-text">
+          Para descobrir quem você tirou, acesse o link secreto que foi enviado
+          para você no WhatsApp.
+        </p>
+      </div>
+
+      <!-- Estado 4: Erro ao decodificar -->
+      <div id="view-error" class="hidden">
+        <div class="error-icon" aria-hidden="true">🔐</div>
+        <h2 class="error-title">Não foi possível abrir o envelope</h2>
+        <p class="error-text" id="error-message">
+          Este link parece estar incompleto ou corrompido. Peça para o organizador
+          reenviar o link completo.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const views = {
+        sealed: document.getElementById("view-sealed"),
+        revealed: document.getElementById("view-revealed"),
+        empty: document.getElementById("view-empty"),
+        error: document.getElementById("view-error"),
+      };
+
+      function showView(name) {
+        Object.keys(views).forEach((key) => {
+          views[key].classList.toggle("hidden", key !== name);
+        });
+      }
+
+      function base64UrlToBytes(b64url) {
+        const cleaned = b64url.replace(/\s+/g, "");
+        const base64 = cleaned.replace(/-/g, "+").replace(/_/g, "/");
+        const padLength = (4 - (base64.length % 4)) % 4;
+        const padded = base64 + "=".repeat(padLength);
+        const binary = atob(padded);
+        const bytes = new Uint8Array(binary.length);
+        for (let i = 0; i < binary.length; i++) {
+          bytes[i] = binary.charCodeAt(i);
+        }
+        return bytes;
+      }
+
+      async function decryptToken(rawHash) {
+        const token = rawHash.replace(/^#/, "").trim();
+        if (!token) {
+          return null;
+        }
+        if (!token.startsWith("v1.")) {
+          throw new Error("Formato de link inválido.");
+        }
+        if (!window.crypto || !window.crypto.subtle) {
+          throw new Error(
+            "Seu navegador bloqueou a descriptografia neste endereço. Abra o link usando HTTPS."
+          );
+        }
+
+        const data = base64UrlToBytes(token.slice(3));
+        // 32 bytes (AES-256 key) + 12 bytes (GCM IV) + >= 16 bytes (GCM tag)
+        if (data.length < 60) {
+          throw new Error("Link incompleto ou truncado.");
+        }
+
+        const keyBytes = data.slice(0, 32);
+        const iv = data.slice(32, 44);
+        const ciphertext = data.slice(44);
+
+        const cryptoKey = await window.crypto.subtle.importKey(
+          "raw",
+          keyBytes,
+          { name: "AES-GCM" },
+          false,
+          ["decrypt"]
+        );
+
+        const plainBuffer = await window.crypto.subtle.decrypt(
+          { name: "AES-GCM", iv },
+          cryptoKey,
+          ciphertext
+        );
+
+        const jsonText = new TextDecoder().decode(plainBuffer);
+        const payload = JSON.parse(jsonText);
+
+        if (!payload || typeof payload.f !== "string" || typeof payload.t !== "string") {
+          throw new Error("Conteúdo do envelope inválido.");
+        }
+        return payload;
+      }
+
+      async function init() {
+        const rawHash = window.location.hash || "";
+        if (!rawHash || rawHash === "#") {
+          showView("empty");
+          return;
+        }
+
+        try {
+          const payload = await decryptToken(rawHash);
+          if (!payload) {
+            showView("empty");
+            return;
+          }
+
+          const club = payload.c && payload.c.trim() ? payload.c.trim() : "Clube do Livro";
+          document.getElementById("club-name").textContent = club;
+          document.title = `Amigo Secreto — ${club}`;
+
+          document.getElementById("sealed-giver").textContent = payload.f;
+          document.getElementById("sealed-giver-warn").textContent = payload.f;
+          document.getElementById("btn-reveal-label").textContent =
+            `Sou ${payload.f} — Abrir envelope`;
+
+          document.getElementById("revealed-giver").textContent = payload.f;
+          document.getElementById("revealed-receiver").textContent = payload.t;
+
+          const hintContainer = document.getElementById("hint-container");
+          if (payload.h && payload.h.trim()) {
+            document.getElementById("revealed-hint").textContent = payload.h.trim();
+            hintContainer.classList.remove("hidden");
+          } else {
+            hintContainer.classList.add("hidden");
+          }
+
+          const metaContainer = document.getElementById("meta-container");
+          const metaDate = document.getElementById("meta-date");
+          const metaBudget = document.getElementById("meta-budget");
+          let hasMeta = false;
+
+          if (payload.d && payload.d.trim()) {
+            metaDate.textContent = `📅 Troca: ${payload.d.trim()}`;
+            metaDate.classList.remove("hidden");
+            hasMeta = true;
+          } else {
+            metaDate.classList.add("hidden");
+          }
+
+          if (payload.v && payload.v.trim()) {
+            metaBudget.textContent = `📖 Sugestão: ${payload.v.trim()}`;
+            metaBudget.classList.remove("hidden");
+            hasMeta = true;
+          } else {
+            metaBudget.classList.add("hidden");
+          }
+
+          metaContainer.classList.toggle("hidden", !hasMeta);
+
+          document.getElementById("btn-reveal").onclick = function () {
+            showView("revealed");
+          };
+
+          document.getElementById("btn-hide").onclick = function () {
+            showView("sealed");
+          };
+
+          showView("sealed");
+        } catch (err) {
+          const msgEl = document.getElementById("error-message");
+          if (err && err.message && err.message.includes("HTTPS")) {
+            msgEl.textContent = err.message;
+          } else {
+            msgEl.textContent =
+              "Este link parece estar incompleto ou corrompido. Peça para o organizador reenviar o link completo.";
+          }
+          showView("error");
+        }
+      }
+
+      window.addEventListener("hashchange", init);
+      init();
+    })();
+  </script>
+</body>
+</html>

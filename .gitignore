@@ -1,0 +1,10 @@
+# Arquivos locais com dados reais dos participantes e links gerados
+# NUNCA enviar para o repositório público!
+participantes.json
+links_para_enviar.txt
+links_para_enviar.html
+*.secret
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
